@@ -5,7 +5,8 @@
 HTML Export adds an **HTML Export** button to DBeaver's SQL result viewer, next to *Export data*. One click turns
 the rows on screen into a standalone HTML report that you can filter, sort and chart in Edge or Chrome, and copy
 into Outlook or Teams. The arrow next to the button also offers **Export complete result**: after you confirm, it
-runs the query once more and exports every row, within fixed limits.
+runs the query once more and exports every row, within fixed limits. The same options are in the right-click menu
+of the result grid: **HTML Export**, right below *Open with*.
 
 This repository is the extension's **update site**. DBeaver installs and updates HTML Export from this address:
 

@@ -5,7 +5,9 @@
 HTML Export agrega un botón **HTML Export** al visor de resultados SQL de DBeaver, junto a *Export data*. Con un clic,
 las filas en pantalla se convierten en un reporte HTML independiente, que se puede filtrar, ordenar y graficar en Edge
 o Chrome, y copiar a Outlook o Teams. La flecha del botón ofrece también **Export complete result**: después de
-confirmar, vuelve a ejecutar la consulta una vez y exporta todas las filas, dentro de límites fijos.
+confirmar, vuelve a ejecutar la consulta una vez y exporta todas las filas, dentro de límites fijos. Las mismas
+opciones están en el menú contextual (clic derecho) de la grilla de resultados: **HTML Export**, justo debajo de
+*Open with*.
 
 Este repositorio es el **sitio de actualizaciones** de la extensión. DBeaver instala y actualiza HTML Export desde esta
 dirección:
