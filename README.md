@@ -24,8 +24,8 @@ generator: both must already be installed on your computer before HTML Export ca
 
 | Component | Required version | Notes |
 | --- | --- | --- |
-| DBeaver Community | **26.2.5** | Other DBeaver versions are not supported; DBeaver refuses the installation, saying that required items could not be found |
-| Java | 21 or newer | The Java bundled with DBeaver 26.2.5 is enough; nothing else to install |
+| DBeaver Community | **26.2.5 or later** | Validated with 26.2.5 and 26.3.0; newer versions are tested automatically every week. HTML Export 0.8.0 and earlier only install in 26.2.5 |
+| Java | 21 or newer | The Java bundled with DBeaver is enough (25 from DBeaver 26.3); nothing else to install |
 | Python | **3.10 or newer** | On Windows, the real `python.exe` (not the Microsoft Store alias or a `.bat` launcher) |
 | DBeaver Export generator | **26.19.1** or **26.20.0**, unmodified | A separate project, installed separately. HTML Export recognises the installed version and checks 9 of its files against that version's fixed SHA-256 values; it refuses any other version, any modified copy (including line-ending changes) and a folder that mixes files of both versions |
 | Operating system | Windows 11 x64 or Linux x86_64 | Other systems have not been tested |
@@ -35,7 +35,12 @@ generate reports.
 
 ## Install
 
-1. Open DBeaver Community 26.2.5.
+**Windows, DBeaver installed for all users** (for example in `C:\Program Files\DBeaver`): close DBeaver and start it with
+right-click > **Run as administrator** to install HTML Export, until **Restart Now**. DBeaver can then write to its program
+folder. Afterwards use DBeaver normally, without administrator rights. A DBeaver installed only for your user does not
+need this.
+
+1. Open DBeaver Community (26.2.5 or later).
 2. Choose **Help > Install New Software...**.
 3. Click **Add...**.
 4. Enter **Name** `HTML Export` and **Location** `https://monosabio.github.io/html-export-update-site/`, then
@@ -102,6 +107,9 @@ HTML Export is updated.
 
 ## Update
 
+On Windows, if DBeaver is installed for all users, start it with **Run as administrator** for the update, as when
+installing ([Install](#install)).
+
 In DBeaver, **Help > Check for Updates** only looks for a new version of DBeaver itself; it does not update
 extensions, and DBeaver does not check extensions on its own. To update HTML Export:
 
@@ -136,6 +144,9 @@ shows the version, for example `0.2.5.202611200208-5a52e82`. The [site page](htt
 lists every published version with its ZIP and the ZIP's SHA-256.
 
 ## Uninstall
+
+On Windows, if DBeaver is installed for all users, start it with **Run as administrator** to uninstall, as when
+installing ([Install](#install)).
 
 1. Choose **Help > Installation Information**, tab **Installed Software**.
 2. Select **HTML Export for DBeaver Community** and click **Uninstall...**, then **Finish**.
@@ -175,10 +186,15 @@ DBeaver shows the fingerprint in lowercase without spaces, for example `bba987aa
 1. Restart DBeaver once more.
 2. Check **Help > Installation Information > Installed Software**. If HTML Export is not listed, install it again.
 3. The button is in the toolbar of a **result** (SQL editor results or a table's data), not in the main toolbar.
-4. Only DBeaver Community **26.2.5** is supported.
+4. DBeaver Community **26.2.5 or later** is required; in DBeaver 26.3 or later, HTML Export 0.9.0 or later is needed.
 5. If DBeaver was started with `-clean` after installing, HTML Export may not load. Uninstall it, restart, and install
    it again.
 6. If DBeaver cannot connect to the site, check **Window > Preferences > General > Network Connections** (proxy).
+7. If HTML Export is listed in **Installed Software** but not in **Installation Details > Plug-ins**, or uninstalling it
+   fails with *Unable to acquire application service*: DBeaver could not write to its program folder (Windows, DBeaver
+   installed for all users without administrator rights). Close DBeaver, start it with **Run as administrator**,
+   uninstall HTML Export, restart (again as administrator), install it again and click **Restart Now**. Then start
+   DBeaver normally. An empty folder `C:\Program%20Files` left by those attempts can be deleted.
 
 ## If Verify configuration or an export fails
 
