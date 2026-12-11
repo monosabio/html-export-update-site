@@ -254,6 +254,27 @@
         "sha256": "b1c8a2d2a40c6c52fce481f4a79ffaccce66ba7b4c91d4a0de16e7a378b9a996",
         "size": 188314
       }
+    },
+    {
+      "commit": "fd85b01c9bdd9cb787d03c7deaf961d17d7a453f",
+      "files": {
+        "artifacts.jar": "59050927cd69ad874694c4d5ba22411a517a041e5fe29b1d26f5ab7585b7bec0",
+        "content.jar": "95c76887bd5b58bb506b17d1647bd4f715aef378a9364bd394dddd4aa36c584a",
+        "features/local.quickhtml.export.feature_0.11.0.202612111930-fd85b01.jar": "9aac1c0175347d4b93015177ff2cc077017f4a2d47a967c22a220f7eaf11fc29",
+        "p2.index": "84b77791d48f152ec99fc5787fe9d6905553ffd5d68673c8c161eab99ebd864e",
+        "plugins/local.quickhtml.export_0.11.0.202612111930-fd85b01.jar": "e794eeaabac75b3f2f780f1fff1f89bcbced7fc5dda6cef19542fbbc290f3d20"
+      },
+      "osgi": "0.11.0.202612111930-fd85b01",
+      "pgp": [
+        "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A"
+      ],
+      "tag": "v0.11.0",
+      "version": "0.11.0",
+      "zip": {
+        "name": "html-export-p2-0.11.0.202612111930-fd85b01.zip",
+        "sha256": "58d9d9fc8cde01110dc12bd0eb20db1ca931effdc758f404aaf127190c0bc6b2",
+        "size": 192884
+      }
     }
   ]
 }
