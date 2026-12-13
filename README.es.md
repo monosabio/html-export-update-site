@@ -82,7 +82,7 @@ forma.
 Abrí **Window > Preferences > Editors > Data Editor > HTML Export**:
 
 - **Python executable**: la ruta completa, por ejemplo `C:\Program Files\Python313\python.exe` o `/usr/bin/python3`.
-- **DBeaver Export engine folder**: la carpeta del generador DBeaver Export 26.19.1 o 26.20.0 o 26.21.0 o 26.21.1 o 26.22.0 instalado, la que contiene
+- **DBeaver Export engine folder**: la carpeta del generador DBeaver Export 26.19.1 o 26.20.0 o 26.21.0 o 26.21.1 o 26.22.0 o 26.23.0 instalado (o una versión posterior firmada por su autor), la que contiene
   `formatear_html_dbeaver_v7.py` y `report/`.
 - **Output folder for HTML reports**: una carpeta tuya que ya exista.
 - **Click on the HTML Export button**: *Export loaded rows* (por defecto, sin SQL) o *Export complete result* (siempre
@@ -214,9 +214,13 @@ HTML Export muestra un código técnico y una explicación breve, nunca tus dato
 - **Python no encontrado, no ejecutable o incompatible**: indicá en *Python executable* un Python 3.10+ real.
 - **Carpeta del motor no encontrada o archivo del motor faltante**: indicá en *DBeaver Export engine folder* la carpeta
   que contiene `formatear_html_dbeaver_v7.py` y `report/`.
-- **Archivo del motor modificado**: un archivo del generador difiere de las versiones 26.19.1 y 26.20.0, o la carpeta
+- **Archivo del motor modificado**: un archivo del generador difiere de las versiones 26.19.1 y 26.20.0 y 26.21.0 y 26.21.1 y 26.22.0 y 26.23.0, o la carpeta
   mezcla archivos de ambas. Restaurá una copia sin modificar de una versión; en Windows, comprobá que Git no haya convertido los fines de línea (`core.autocrlf`). No edites archivos
   para saltear la verificación.
+- **Firma del motor no válida**: el manifiesto firmado del motor (`dbx-engine.properties` y `dbx-engine.sig`) fue
+  modificado o no es del autor de DBeaver Export. Reinstalá el motor desde su Release sin cambiar ningún archivo.
+- **El motor requiere un HTML Export más nuevo**: esa versión de DBeaver Export declara un contrato del motor o
+  archivos que este HTML Export no admite. Actualizá HTML Export o usá una versión del motor que acepte.
 - **Límite superado**: reducí las filas cargadas o las columnas visibles.
 
 ## Informar un problema

@@ -275,6 +275,27 @@
         "sha256": "58d9d9fc8cde01110dc12bd0eb20db1ca931effdc758f404aaf127190c0bc6b2",
         "size": 192884
       }
+    },
+    {
+      "commit": "f4bb18dfd6c455315ab20548891b3d674471e3b4",
+      "files": {
+        "artifacts.jar": "4b1e03ee652a9d979f89cbbb9f0d01e2eaff18fd7cbe290b17ed17325aadac76",
+        "content.jar": "e33ef6398564ae7a0e4ea9f0c243a046fa0c552b73dff74039c5dd71c4f5eb9e",
+        "features/local.quickhtml.export.feature_0.13.0.202612131549-f4bb18d.jar": "949515b43e1afd2f224b09c9848731af879c02233c8b90061d3d2a1d909e79a2",
+        "p2.index": "84b77791d48f152ec99fc5787fe9d6905553ffd5d68673c8c161eab99ebd864e",
+        "plugins/local.quickhtml.export_0.13.0.202612131549-f4bb18d.jar": "d6703afdc753c60f16d9223e7814fac72717c82fdf2388b937249502e14b6b95"
+      },
+      "osgi": "0.13.0.202612131549-f4bb18d",
+      "pgp": [
+        "BBA987AAB8D738A0548DB03A88A1DE796ADEF15A"
+      ],
+      "tag": "v0.13.0",
+      "version": "0.13.0",
+      "zip": {
+        "name": "html-export-p2-0.13.0.202612131549-f4bb18d.zip",
+        "sha256": "f51da2bc608dde6234530e6c039a0c0814980b6078d0d7472636ec9848c6b5bd",
+        "size": 201626
+      }
     }
   ]
 }
