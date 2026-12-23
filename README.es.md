@@ -207,6 +207,86 @@ DBeaver muestra la huella en minúsculas y sin espacios, por ejemplo `bba987aab8
    **Restart Now**. Después abrí DBeaver normalmente. Una carpeta vacía `C:\Program%20Files` que haya quedado de esos
    intentos se puede borrar.
 
+## Si la instalación falla con *Error reading signed content*
+
+Síntoma: al instalar o actualizar, DBeaver muestra *An error occurred during the
+org.eclipse.equinox.internal.p2.engine.phases.CheckTrust phase … Error reading signed content*, con una ruta como
+`…\DBeaverData\install-data\org.jkiss.dbeaver.product\features\local.quickhtml.export.feature_<versión> (The system
+cannot find the path specified)`.
+
+Causa: DBeaver guarda las extensiones de tu usuario en esa carpeta `install-data`, y su lista `artifacts.xml` todavía
+registra esa versión de HTML Export, pero su carpeta ya no está. Pasó, por ejemplo, al instalar un DBeaver nuevo con el
+instalador `.exe` sobre el anterior. DBeaver cree que ya tiene esos archivos, no los descarga y falla al verificar su
+firma. HTML Export no está dañado.
+
+- **Si el sitio ofrece una versión más nueva que la del error**, instalala: usa otros archivos y no necesita nada más.
+- **Si es la misma versión**, recuperá sus archivos desde el ZIP de esa versión, sin permisos de administrador:
+
+1. Cerrá DBeaver.
+2. En la [página del sitio](https://monosabio.github.io/html-export-update-site/), pulsá **Descargar ZIP**. El nombre
+   del archivo debe tener la misma versión que el error, por ejemplo `html-export-p2-0.13.0.202612131549-f4bb18d.zip`.
+3. En Windows PowerShell, indicá la versión del error y el ZIP descargado, y mirá el estado (solo lee):
+
+   ```powershell
+   $v = '0.13.0.202612131549-f4bb18d'
+   $zip = "$HOME\Downloads\html-export-p2-$v.zip"
+   $p = "$env:APPDATA\DBeaverData\install-data\org.jkiss.dbeaver.product"
+   Test-Path "$p\features\local.quickhtml.export.feature_$v", "$p\plugins\local.quickhtml.export_$v.jar"
+   (Select-String -Path "$p\artifacts.xml" -SimpleMatch "id='local.quickhtml.export").Line.Trim()
+   ```
+
+   Este es el problema si algún `Test-Path` dice `False` y las líneas `<artifact …>` muestran esa versión. Si no,
+   [informá un problema](#informar-un-problema).
+4. Hacé una copia de respaldo de la carpeta:
+
+   ```powershell
+   Copy-Item -Recurse $p "$p-respaldo-$(Get-Date -Format yyyyMMdd-HHmmss)"
+   ```
+
+5. Comprobá el ZIP: el resultado debe ser el SHA-256 que muestran la página y
+   [downloads/SHA256SUMS](https://monosabio.github.io/html-export-update-site/downloads/SHA256SUMS).
+
+   ```powershell
+   (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+   ```
+
+6. Recuperá solo lo que falta, con los archivos del ZIP sin cambios:
+
+   ```powershell
+   Add-Type -AssemblyName System.IO.Compression.FileSystem
+   $feature = "$p\features\local.quickhtml.export.feature_$v"
+   $plugin = "$p\plugins\local.quickhtml.export_$v.jar"
+   $z = [IO.Compression.ZipFile]::OpenRead($zip)
+   try {
+       $featureJar = $z.GetEntry("features/local.quickhtml.export.feature_$v.jar")
+       $pluginJar = $z.GetEntry("plugins/local.quickhtml.export_$v.jar")
+       if (-not $featureJar -or -not $pluginJar) { throw "This ZIP is not version $v" }
+       if (-not (Test-Path $feature)) {
+           $jar = "$env:TEMP\html-export-feature-$v.jar"
+           [IO.Compression.ZipFileExtensions]::ExtractToFile($featureJar, $jar, $true)
+           [IO.Compression.ZipFile]::ExtractToDirectory($jar, $feature)
+           Remove-Item $jar
+           "Restored $feature"
+       }
+       if (-not (Test-Path $plugin)) {
+           New-Item -ItemType Directory -Force "$p\plugins" | Out-Null
+           [IO.Compression.ZipFileExtensions]::ExtractToFile($pluginJar, $plugin)
+           "Restored $plugin"
+       }
+   } finally {
+       $z.Dispose()
+   }
+   ```
+
+7. Abrí DBeaver e instalá HTML Export como en [Instalar](#instalar), con las mismas preguntas de seguridad. Si vuelve a
+   fallar, cerrá DBeaver, restaurá la copia de respaldo e [informá un problema](#informar-un-problema).
+
+En Linux la carpeta es `~/.local/share/DBeaverData/install-data/org.jkiss.dbeaver.product`. Con DBeaver instalado
+desde el `.tar.gz` en una carpeta tuya, las extensiones quedan dentro de esa carpeta y no en `install-data`.
+
+No edites `artifacts.xml`, no borres la carpeta `install-data` (tiene las demás extensiones que instalaste) y no marques
+*Always trust all content*.
+
 ## Si Verify configuration o una exportación fallan
 
 HTML Export muestra un código técnico y una explicación breve, nunca tus datos. Los más comunes:
